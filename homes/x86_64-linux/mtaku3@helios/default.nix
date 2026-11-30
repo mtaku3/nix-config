@@ -8,6 +8,7 @@ with lib.capybara; {
   capybara = {
     app = {
       dev = {
+        antigravity = enabled;
         claude-code = {
           enable = true;
           agentsFile = ./agents/AGENTS.md;
