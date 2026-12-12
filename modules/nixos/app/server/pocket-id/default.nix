@@ -15,7 +15,7 @@ in {
     domain = mkOpt str "id.${nbServer.baseDomain}" "Public hostname of Pocket ID; passkeys are bound to it, so it must not change";
     network = mkOpt str nbServer.network "Docker network shared with the edge Traefik";
     # renovate: datasource=docker depName=ghcr.io/pocket-id/pocket-id
-    version = mkOpt str "v2.19.3" "Pocket ID image tag";
+    version = mkOpt str "v3.0.0" "Pocket ID image tag";
   };
 
   config = mkIf cfg.enable {
@@ -44,7 +44,9 @@ in {
         environmentFiles = [config.age.secrets."pocket-id/pocket-id.env".path];
         # Named volume: the image seeds /app/data with its own ownership. The
         # SQLite database lives here; /var/lib/docker is persisted.
-        volumes = ["${name}-data:/app/data"];
+        # /app/cache holds the GeoLite database and default profile pictures
+        # (v3); it can be thrown away.
+        volumes = ["${name}-data:/app/data" "${name}-cache:/app/cache"];
         networks = [cfg.network];
       };
     };
@@ -52,6 +54,13 @@ in {
     systemd.services."docker-${name}" = {
       requires = ["docker-network-${cfg.network}.service"];
       after = ["docker-network-${cfg.network}.service"];
+      # v3 runs as 65532:65532 and no longer fixes ownership itself, while the
+      # data volume was created by v2 under its old PUID.
+      preStart = mkAfter ''
+        if dir=$(${config.virtualisation.docker.package}/bin/docker volume inspect -f '{{.Mountpoint}}' ${name}-data 2>/dev/null); then
+          chown -R 65532:65532 "$dir"
+        fi
+      '';
     };
   };
 }
