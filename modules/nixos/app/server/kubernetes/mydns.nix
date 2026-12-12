@@ -327,6 +327,10 @@ in {
                   securityContext = {
                     allowPrivilegeEscalation = false;
                     capabilities = {
+                      # The coredns binary carries a cap_net_bind_service file
+                      # capability (since 1.11); exec fails with EPERM unless
+                      # it stays in the bounding set.
+                      add = ["NET_BIND_SERVICE"];
                       drop = ["all"];
                     };
                     readOnlyRootFilesystem = true;
