@@ -6,13 +6,13 @@
 pkgs.buildGo126Module rec {
   pname = "gogcli";
   # renovate: datasource=github-releases depName=openclaw/gogcli extractVersion=^v(?<version>.+)$
-  version = "0.48.3";
+  version = "0.49.0";
 
   src = pkgs.fetchFromGitHub {
     owner = "openclaw";
     repo = "gogcli";
     rev = "v${version}";
-    hash = "sha256-nxEKqIr4bjzxsM7xMl6wdvgl5TONPkVy+KS2/zh8w+0=";
+    hash = "sha256-5jtuFfvEsyde02cuaEjgWQwEKc3ipvBHnAIgZtpaWl4=";
   };
 
   vendorHash = "sha256-lEBAVLdjfEqE9s/E2rVxtnFaptO7+wwiPHxhR8ltO+8=";
