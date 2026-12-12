@@ -23,14 +23,14 @@ in {
       # Match the self-hosted server version; nixpkgs lags behind it.
       package = pkgs.unstable.netbird.overrideAttrs (finalAttrs: _: {
         # renovate: datasource=github-releases depName=netbirdio/netbird extractVersion=^v(?<version>.+)$
-        version = "0.84.1";
+        version = "0.85.0";
         src = pkgs.fetchFromGitHub {
           owner = "netbirdio";
           repo = "netbird";
           tag = "v${finalAttrs.version}";
-          hash = "sha256-M1ATAwUM9JAXXzX8zjlfOs4r7cIto287rXYOgoWnxkM=";
+          hash = "sha256-z5H0NEFbbY1/q02ugpS+MTFsVkVWL/mMr+cypQ3IlEA=";
         };
-        vendorHash = "sha256-PVwfCc3U3Px1IYafpkoC9GRdurwFlysmokO7IQWxbiE=";
+        vendorHash = "sha256-HooQ/3G0dgKlLw8aBdF4hznLjBC8DxdVw/4HJH8WPIE=";
         # Only the UI build uses the frontend dependencies.
         pnpmDeps = null;
       });

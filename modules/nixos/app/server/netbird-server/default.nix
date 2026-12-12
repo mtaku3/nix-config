@@ -148,9 +148,9 @@ in {
 
     versions = {
       # renovate: datasource=docker depName=netbirdio/netbird-server
-      netbird = mkOpt str "0.84.1" "netbird-server and reverse-proxy image tag";
+      netbird = mkOpt str "0.85.0" "netbird-server and reverse-proxy image tag";
       # renovate: datasource=docker depName=netbirdio/dashboard
-      dashboard = mkOpt str "v2.100.0" "Dashboard image tag";
+      dashboard = mkOpt str "v2.101.0" "Dashboard image tag";
       # renovate: datasource=docker depName=traefik
       traefik = mkOpt str "v3.8.0" "Traefik image tag";
       # renovate: datasource=docker depName=crowdsecurity/crowdsec
