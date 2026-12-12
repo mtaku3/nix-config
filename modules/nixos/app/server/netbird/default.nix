@@ -23,7 +23,7 @@ in {
       # Match the self-hosted server version; nixpkgs lags behind it.
       package = pkgs.unstable.netbird.overrideAttrs (finalAttrs: _: {
         # renovate: datasource=github-releases depName=netbirdio/netbird extractVersion=^v(?<version>.+)$
-        version = "0.85.0";
+        version = "0.85.1";
         src = pkgs.fetchFromGitHub {
           owner = "netbirdio";
           repo = "netbird";
