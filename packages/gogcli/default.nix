@@ -6,7 +6,7 @@
 pkgs.buildGo126Module rec {
   pname = "gogcli";
   # renovate: datasource=github-releases depName=openclaw/gogcli extractVersion=^v(?<version>.+)$
-  version = "0.48.3";
+  version = "0.49.0";
 
   src = pkgs.fetchFromGitHub {
     owner = "openclaw";
