@@ -68,6 +68,7 @@ with lib.capybara; {
           keyringPasswordFile = config.age.secrets."gogcli/keyring-password".path;
           credentialsSecret = "gogcli/credentials.json";
         };
+        ghidra = enabled;
         glow = enabled;
         herdr = enabled;
         hunk = enabled;
