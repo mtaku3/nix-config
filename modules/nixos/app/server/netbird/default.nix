@@ -21,19 +21,16 @@ in {
   config = mkIf cfg.enable {
     services.netbird = {
       # Match the self-hosted server version; nixpkgs lags behind it.
-      # Built with Go 1.27: CVE-2026-111943 (the compromised eMudhra
-      # intermediates) is fixed in crypto/x509 as of Go 1.26.10 / 1.27.3, and
-      # unstable's go_1_26 is still 1.26.9. Drop the override once it isn't.
-      package = (pkgs.unstable.netbird.override {buildGoModule = pkgs.unstable.buildGo127Module;}).overrideAttrs (finalAttrs: _: {
+      package = pkgs.unstable.netbird.overrideAttrs (finalAttrs: _: {
         # renovate: datasource=github-releases depName=netbirdio/netbird extractVersion=^v(?<version>.+)$
-        version = "0.81.4";
+        version = "0.84.1";
         src = pkgs.fetchFromGitHub {
           owner = "netbirdio";
           repo = "netbird";
           tag = "v${finalAttrs.version}";
-          hash = "sha256-TeogciNE+STwCaE99smcWXrgKwAkkg79LcrkSDWLpWA=";
+          hash = "sha256-M1ATAwUM9JAXXzX8zjlfOs4r7cIto287rXYOgoWnxkM=";
         };
-        vendorHash = "sha256-e6gG99OhfYcygQIqKyC9M4TajbH/6+L/IoMa3lzoq5k=";
+        vendorHash = "sha256-PVwfCc3U3Px1IYafpkoC9GRdurwFlysmokO7IQWxbiE=";
         # Only the UI build uses the frontend dependencies.
         pnpmDeps = null;
       });
