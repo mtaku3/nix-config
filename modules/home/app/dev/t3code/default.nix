@@ -57,6 +57,10 @@ in {
     # Only the first install follows this; `t3 update` keeps to the channel of
     # the installed version.
     channel = mkOpt (enum ["stable" "nightly"]) "stable" "Release channel T3 Code is first installed from";
+
+    # Applied by the NixOS module of the same name.
+    openFirewall = mkBoolOpt false "Whether to accept connections to T3 Code from NetBird and homeNetwork";
+    homeNetwork = mkOpt str "192.168.20.0/24" "Home network (CIDR) openFirewall accepts connections from";
   };
 
   config = mkIf cfg.enable {

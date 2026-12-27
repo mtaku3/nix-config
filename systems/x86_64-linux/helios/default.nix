@@ -48,15 +48,6 @@ with lib.capybara; {
     };
   };
 
-  # T3 Code listens on every address. Accept it from NetBird and the home Wi-Fi
-  # only: k8s-cp1 shares this segment, so the router cannot keep it out.
-  networking.firewall = {
-    interfaces.${config.services.netbird.clients.wt0.interface}.allowedTCPPorts = [3773];
-    extraCommands = ''
-      iptables -A nixos-fw -p tcp -s ${config.capybara.app.server.ssh.homeNetwork} --dport 3773 -j nixos-fw-accept
-    '';
-  };
-
   programs.nix-ld.libraries = with pkgs; [
     glib
     glibc

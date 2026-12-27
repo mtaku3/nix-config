@@ -39,6 +39,7 @@ with lib.capybara; {
         t3code = {
           enable = true;
           channel = "nightly";
+          openFirewall = true;
         };
         zsh = {
           enable = true;
