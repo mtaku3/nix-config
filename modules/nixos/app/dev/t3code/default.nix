@@ -5,7 +5,6 @@
 }:
 with lib;
 with lib.capybara; let
-  netbird = config.capybara.app.server.netbird;
   port = 3773;
 
   # T3 Code is configured per user in Home Manager, which cannot open the
@@ -15,15 +14,12 @@ with lib.capybara; let
   homeNetworks = unique (map (cfg: cfg.homeNetwork) exposed);
 in {
   config = mkIf (exposed != []) {
-    networking.firewall = {
-      interfaces = mkIf netbird.enable {
-        ${config.services.netbird.clients.wt0.interface}.allowedTCPPorts = [port];
-      };
-      extraCommands =
-        concatMapStrings (network: ''
-          iptables -A nixos-fw -p tcp -s ${network} --dport ${toString port} -j nixos-fw-accept
-        '')
-        homeNetworks;
-    };
+    # NetBird accepts its own interface and filters peers by policy, so only the
+    # home network needs a rule. allowedTCPPorts cannot match a source address.
+    networking.firewall.extraCommands =
+      concatMapStrings (network: ''
+        iptables -A nixos-fw -p tcp -s ${network} --dport ${toString port} -j nixos-fw-accept
+      '')
+      homeNetworks;
   };
 }
