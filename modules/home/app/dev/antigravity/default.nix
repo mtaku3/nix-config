@@ -40,6 +40,12 @@ with lib.capybara; let
 in {
   options.capybara.app.dev.antigravity = {
     enable = mkBoolOpt false "Whether to enable the Google Antigravity CLI (agy)";
+
+    agentsFile = mkOption {
+      type = types.nullOr types.path;
+      default = null;
+      description = "Path to the user-level instructions installed as ~/.gemini/AGENTS.md.";
+    };
   };
 
   config = mkIf cfg.enable {
@@ -54,6 +60,10 @@ in {
     # use it: it runs Google's separate ACP runtime, which T3 Code downloads
     # into ~/.t3/tools from its provider settings.
     home.packages = [agyWrapper];
+
+    home.file = optionalAttrs (cfg.agentsFile != null) {
+      ".gemini/AGENTS.md".source = cfg.agentsFile;
+    };
 
     # ~/.gemini holds agy's settings, conversations, MCP servers, GEMINI.md and
     # user skills; T3 Code links ~/.gemini/config/skills and
