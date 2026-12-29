@@ -1,5 +1,6 @@
 {
   lib,
+  pkgs,
   config,
   ...
 }:
@@ -100,6 +101,10 @@ with lib.capybara; {
       ];
     };
   };
+
+  home.packages = with pkgs; [
+    mscp
+  ];
 
   home.stateVersion = "25.05";
 }
