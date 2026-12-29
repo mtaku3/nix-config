@@ -13,8 +13,12 @@ with lib.capybara; let
     # No runtimeInputs: the wrapper deliberately calls the user's
     # installer-managed binary at ~/.local/bin/agy by absolute path, and only
     # uses bash builtins + `cat` for the missing-install message.
+    #
+    # The home directory is fixed at build time instead of read from $HOME:
+    # T3 Code reads the usage limits by running `agy usage --json` with HOME
+    # set to a temporary directory, where $HOME/.local/bin/agy does not exist.
     text = ''
-      REAL=$HOME/.local/bin/agy
+      REAL=${escapeShellArg "${config.home.homeDirectory}/.local/bin/agy"}
 
       if [[ ! -x $REAL ]]; then
         cat >&2 <<'EOF'
@@ -56,9 +60,8 @@ in {
     # relies on nix-ld on NixOS. The wrapper puts it on PATH for shells and
     # services whose PATH lacks ~/.local/bin.
     #
-    # This is only the terminal CLI. T3 Code's Antigravity provider does not
-    # use it: it runs Google's separate ACP runtime, which T3 Code downloads
-    # into ~/.t3/tools from its provider settings.
+    # T3 Code's Antigravity provider also finds agy on PATH through this
+    # wrapper, both for sessions (`agy acp`) and for usage limits.
     home.packages = [agyWrapper];
 
     home.file = optionalAttrs (cfg.agentsFile != null) {
