@@ -6,7 +6,7 @@
 pkgs.buildGo127Module rec {
   pname = "gildas-bitbucket-cli";
   # renovate: datasource=github-releases depName=gildas/bitbucket-cli extractVersion=^v(?<version>.+)$
-  version = "0.19.0";
+  version = "0.19.1";
 
   src = pkgs.fetchFromGitHub {
     owner = "gildas";
